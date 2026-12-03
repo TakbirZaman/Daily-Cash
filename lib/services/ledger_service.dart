@@ -112,6 +112,7 @@ class LedgerService {
     required String type,
     String? note,
   }) {
+    if (!_isValidEntry(amount, type)) return false;
     try {
       final TransactionModel tx = TransactionModel(
         id: _newId(),
@@ -138,6 +139,7 @@ class LedgerService {
     required String type,
     String? note,
   }) {
+    if (!_isValidEntry(amount, type)) return false;
     try {
       unawaited(_apply(uid, () {
         final int i = _items.indexWhere((TransactionModel t) => t.id == id);
@@ -291,6 +293,10 @@ class LedgerService {
   void _notify() {
     if (!_changes.isClosed) _changes.add(null);
   }
+
+  bool _isValidEntry(double amount, String type) =>
+      amount.isFinite && amount > 0 &&
+      (type == 'income' || type == 'expense');
 
   String? _clean(String? note) {
     final String? n = note?.trim();
