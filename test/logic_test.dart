@@ -51,6 +51,20 @@ void main() {
       final Map<String, dynamic> row = _tx('c3', 'x').toRow('u')..['type'] = 'refund';
       expect(TransactionModel.fromRow(row), isNull);
     });
+
+    test('rejects zero, negative, and non-finite amounts from the server', () {
+      for (final num amount in [0, -1, double.nan, double.infinity]) {
+        final Map<String, dynamic> row = _tx('bad', 'x').toRow('u')..['amount'] = amount;
+        expect(TransactionModel.fromRow(row), isNull);
+      }
+    });
+
+    test('rejects invalid amounts from the local ledger copy', () {
+      for (final num amount in [0, -1, double.nan, double.infinity]) {
+        final Map<String, dynamic> row = _tx('bad', 'x').toLocal()..['amount'] = amount;
+        expect(TransactionModel.fromLocal(row), isNull);
+      }
+    });
   });
 
   group('NoteSuggestions', () {
