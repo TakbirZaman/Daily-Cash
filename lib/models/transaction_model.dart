@@ -54,6 +54,8 @@ class TransactionModel {
       final String? created = r['created_at'] as String?;
       if (id == null ||
           amount == null ||
+          !amount.toDouble().isFinite ||
+          amount <= 0 ||
           created == null ||
           (type != TransactionType.income && type != TransactionType.expense)) {
         return null;
@@ -89,6 +91,8 @@ class TransactionModel {
       final int? ts = (m['ts'] as num?)?.toInt();
       if (id == null ||
           amount == null ||
+          !amount.toDouble().isFinite ||
+          amount <= 0 ||
           ts == null ||
           (type != TransactionType.income && type != TransactionType.expense)) {
         return null;
