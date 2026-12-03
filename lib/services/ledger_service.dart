@@ -199,7 +199,7 @@ class LedgerService {
         final _Op op = entry.value;
         try {
           if (op.isDelete) {
-            await _db.from('transactions').delete().eq('id', id);
+            await _db.from('transactions').delete().eq('id', id).eq('user_id', uid);
           } else {
             final TransactionModel? tx = _find(id);
             if (tx != null) {
