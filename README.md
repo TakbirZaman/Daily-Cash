@@ -10,6 +10,16 @@ A personal daily ledger for Android. Flutter app, Supabase backend (auth + Postg
 level security). Fully offline-first: entries are written to the phone first, queued, and synced
 to Supabase when connectivity returns. The UI is never blocked on the network.
 
+## Web hosting and domain status
+
+- **Public website:** [https://daily-cash-gamma.vercel.app](https://daily-cash-gamma.vercel.app) — hosted on Vercel's free `vercel.app` subdomain.
+- **What this URL currently serves:** the public product landing page and Android download information from `docs/`. It is not a browser-based cashbook application.
+- **Web application status:** a browser-based version of the ledger has not been implemented or deployed yet. The current application is Android-first and includes mobile-specific local storage and file-sharing/export behavior that needs web-compatible implementation.
+- **Custom domain:** none has been purchased or configured. This is intentional; a custom domain is not required for this temporary Vercel deployment.
+- **Vercel project:** linked to this GitHub repository with `docs/` as its root directory. Updates pushed to the production branch can redeploy the website automatically.
+
+**Marketplace note:** use the Vercel URL as the public website/product information URL only where a website URL is requested. Do not describe it as a live browser-based SaaS app or use it to imply that customers can manage their ledger in a browser. If the marketplace requires a browser-accessible product, that web application remains a separate development requirement.
+
 ## Architecture
 
 Strict layering — dependencies point one way only: `views → controllers → services → Supabase/disk`.
