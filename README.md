@@ -10,6 +10,23 @@ A personal daily ledger for Android. Flutter app, Supabase backend (auth + Postg
 level security). Fully offline-first: entries are written to the phone first, queued, and synced
 to Supabase when connectivity returns. The UI is never blocked on the network.
 
+## Web hosting and domain status
+
+- **Current product:** the released application is an Android app. The `docs/` directory is a
+  GitHub Pages download page; it is not a browser-based version of the cashbook.
+- **Vercel deployment:** a browser-based product has not been deployed to Vercel yet. The current
+  repository does not have a configured Flutter web target, and mobile-only file/export features
+  need web-compatible implementations before the app can be published as a working web product.
+- **Custom domain:** no custom domain has been purchased or configured. This is intentional while
+  validating the product and avoiding an unnecessary domain expense.
+- **Planned temporary URL:** once a functional web version is ready, it can be deployed using a
+  free Vercel-provided `*.vercel.app` address. A custom domain is optional for that initial
+  deployment and can be considered later.
+
+Do not present the Android download page or a placeholder Vercel deployment as a working
+browser-based SaaS product. The web application must be implemented and tested before using its
+URL as the product URL for a marketplace submission.
+
 ## Architecture
 
 Strict layering — dependencies point one way only: `views → controllers → services → Supabase/disk`.
