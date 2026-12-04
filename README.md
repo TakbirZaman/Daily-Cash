@@ -12,20 +12,13 @@ to Supabase when connectivity returns. The UI is never blocked on the network.
 
 ## Web hosting and domain status
 
-- **Current product:** the released application is an Android app. The `docs/` directory is a
-  GitHub Pages download page; it is not a browser-based version of the cashbook.
-- **Vercel deployment:** a browser-based product has not been deployed to Vercel yet. The current
-  repository does not have a configured Flutter web target, and mobile-only file/export features
-  need web-compatible implementations before the app can be published as a working web product.
-- **Custom domain:** no custom domain has been purchased or configured. This is intentional while
-  validating the product and avoiding an unnecessary domain expense.
-- **Planned temporary URL:** once a functional web version is ready, it can be deployed using a
-  free Vercel-provided `*.vercel.app` address. A custom domain is optional for that initial
-  deployment and can be considered later.
+- **Public website:** [https://daily-cash-gamma.vercel.app](https://daily-cash-gamma.vercel.app) — hosted on Vercel's free `vercel.app` subdomain.
+- **What this URL currently serves:** the public product landing page and Android download information from `docs/`. It is not a browser-based cashbook application.
+- **Web application status:** a browser-based version of the ledger has not been implemented or deployed yet. The current application is Android-first and includes mobile-specific local storage and file-sharing/export behavior that needs web-compatible implementation.
+- **Custom domain:** none has been purchased or configured. This is intentional; a custom domain is not required for this temporary Vercel deployment.
+- **Vercel project:** linked to this GitHub repository with `docs/` as its root directory. Updates pushed to the production branch can redeploy the website automatically.
 
-Do not present the Android download page or a placeholder Vercel deployment as a working
-browser-based SaaS product. The web application must be implemented and tested before using its
-URL as the product URL for a marketplace submission.
+**Marketplace note:** use the Vercel URL as the public website/product information URL only where a website URL is requested. Do not describe it as a live browser-based SaaS app or use it to imply that customers can manage their ledger in a browser. If the marketplace requires a browser-accessible product, that web application remains a separate development requirement.
 
 ## Architecture
 
